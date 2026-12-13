@@ -18,6 +18,7 @@ Layering: `router -> service -> retriever/grader`. See the README for the file m
 | R7 | A quote that is not in the answer earns nothing | `test_grade_invented_evidence_earns_nothing` |
 | R8 | Partial marks round down to 0.5 | `test_grade_partial_marks_round_down_to_half` |
 | R9 | Retrieval keeps only points above the similarity threshold | `test_find_relevant_keeps_only_similar_points` |
+| R12 | If embeddings fail, every point goes to the grader | `test_find_relevant_keeps_all_points_when_embeddings_fail` |
 | R10 | A model failure returns 502 and no score | `test_grade_model_failure_returns_502_not_a_score` |
 | R11 | An invalid request is rejected | `test_grade_empty_marking_scheme_is_rejected` |
 

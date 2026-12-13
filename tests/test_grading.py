@@ -114,3 +114,16 @@ async def test_find_relevant_keeps_only_similar_points():
     found = await retriever.find_relevant(["soil fertility", "civil war"], "Rich soil.")
 
     assert found == [0]
+
+
+class BrokenEmbedder:
+    async def embed(self, texts):
+        raise LLMError("down")
+
+
+async def test_find_relevant_keeps_all_points_when_embeddings_fail():
+    retriever = Retriever(OFFLINE, BrokenEmbedder())
+
+    found = await retriever.find_relevant(["soil fertility", "crop rotation"], "Paraphrase.")
+
+    assert found == [0, 1]

@@ -67,7 +67,10 @@ class Retriever:
                     >= self.config.embedding_threshold
                 ]
             except LLMError as error:
-                logger.warning("Embeddings unavailable, using lexical match: %s", error)
+                # Keyword matching could drop a correct paraphrase and score it 0,
+                # so let the grader judge every point instead.
+                logger.warning("Embeddings unavailable, keeping all points: %s", error)
+                return list(range(len(points)))
 
         return [
             index

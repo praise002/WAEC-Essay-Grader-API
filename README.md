@@ -68,7 +68,8 @@ memory.
 - **Low threshold**: retrieval only rules out clearly unrelated points. The LLM makes
   the judgement, because a point wrongly dropped here costs the student marks.
 - **Off-topic**: if no point passes, the score is 0 and no grading call is made.
-- **Fallback**: without a key, or if embeddings fail, keyword overlap is used.
+- **Fallback**: without a key, keyword overlap is used. If the embedding call fails,
+  every point goes to the LLM, so an outage cannot turn a paraphrase into a 0.
 
 ## Prompt design
 
