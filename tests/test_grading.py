@@ -1,7 +1,9 @@
 from src.ai.guardrails import remove_injections
 from src.ai.llm import LLMError
 from src.ai.retrieval import Retriever
+from src.grading.docs import REQUEST_EXAMPLES
 from src.grading.graders import Award, ModelGrade
+from src.grading.schemas import GradeRequest
 from tests.conftest import OFFLINE, PAYLOAD, FakeGrader
 
 
@@ -127,3 +129,8 @@ async def test_find_relevant_keeps_all_points_when_embeddings_fail():
     found = await retriever.find_relevant(["soil fertility", "crop rotation"], "Paraphrase.")
 
     assert found == [0, 1]
+
+
+def test_swagger_request_examples_are_valid():
+    for example in REQUEST_EXAMPLES.values():
+        GradeRequest.model_validate(example["value"])

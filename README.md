@@ -20,7 +20,8 @@ cp .env.example .env      # add LLM_API_KEY, or leave empty for the offline mock
 uvicorn src.main:app --reload
 ```
 
-Swagger UI: http://localhost:8000/docs
+Swagger UI: http://localhost:8000/docs (pick a ready-made request from the **Examples**
+dropdown; response and error examples are listed under it)
 
 ```bash
 curl -s localhost:8000/grade -H 'Content-Type: application/json' -d '{

@@ -6,16 +6,19 @@ from pydantic import BaseModel, ConfigDict, Field
 class MarkingPoint(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
 
-    point: str = Field(min_length=1, max_length=500)
-    marks: float = Field(gt=0, le=100, allow_inf_nan=False)
+    point: str = Field(min_length=1, max_length=500, description="The idea expected")
+    marks: float = Field(gt=0, le=100, allow_inf_nan=False, description="What it is worth")
 
 
 class GradeRequest(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
 
-    question: str = Field(min_length=1, max_length=2000)
-    marking_scheme: list[MarkingPoint] = Field(min_length=1, max_length=30)
-    student_answer: str = Field(max_length=8000)  # length cap also caps LLM cost
+    question: str = Field(min_length=1, max_length=2000, description="The exam question")
+    marking_scheme: list[MarkingPoint] = Field(
+        min_length=1, max_length=30, description="Points are numbered P1, P2, ... in order"
+    )
+    # The length cap also caps LLM cost.
+    student_answer: str = Field(max_length=8000, description="Treated as untrusted text")
 
 
 class AwardedPoint(BaseModel):
