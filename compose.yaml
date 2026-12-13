@@ -1,0 +1,9 @@
+services:
+  api:
+    build: .
+    image: waec-essay-grader-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env      # read at run time, never copied into the image
+        required: false # without it the API runs on the mock LLM

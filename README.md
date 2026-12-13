@@ -4,11 +4,18 @@ FastAPI service that grades a WAEC essay-style answer against a marking scheme.
 
 ## Run it
 
-Requires Python 3.12+.
+With Docker:
+
+```bash
+cp .env.example .env      # add LLM_API_KEY, or leave empty for the offline mock
+docker compose up --build
+```
+
+Or locally with Python 3.12+:
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 cp .env.example .env      # add LLM_API_KEY, or leave empty for the offline mock
 uvicorn src.main:app --reload
 ```
