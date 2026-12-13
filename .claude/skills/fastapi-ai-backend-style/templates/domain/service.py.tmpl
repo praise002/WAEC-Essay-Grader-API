@@ -1,0 +1,42 @@
+"""Business logic for the __domain__ domain. See
+references/structure-and-layering.md for the layering contract this must
+follow (session/redis as method params, repositories only, domain exceptions).
+"""
+
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from src.__domain__.exceptions import __Domain__NotFound
+from src.__domain__.models import __Domain__
+from src.__domain__.repository import __Domain__Repository
+from src.__domain__.schemas import __Domain__CreateRequest, __Domain__Response, __Domain__Update
+
+
+class __Domain__Service:
+    def __init__(self, repo: __Domain__Repository | None = None) -> None:
+        self.repo = repo or __Domain__Repository()
+
+    async def get(self, __domain___id: int, session: AsyncSession) -> __Domain__Response:
+        obj = await self.repo.get_by_id(__domain___id, session)
+        if obj is None:
+            raise __Domain__NotFound()
+        return __Domain__Response.model_validate(obj)
+
+    async def create(self, data: __Domain__CreateRequest, session: AsyncSession) -> __Domain__Response:
+        obj = __Domain__(**data.model_dump())
+        obj = await self.repo.create(obj, session)
+        await session.commit()
+        return __Domain__Response.model_validate(obj)
+
+    async def update(
+        self, __domain___id: int, data: __Domain__Update, session: AsyncSession
+    ) -> __Domain__Response:
+        obj = await self.repo.get_by_id(__domain___id, session)
+        if obj is None:
+            raise __Domain__NotFound()
+
+        update_data = data.model_dump(exclude_unset=True)
+        if update_data:
+            obj = await self.repo.update(obj, update_data, session)
+            await session.commit()
+
+        return __Domain__Response.model_validate(obj)

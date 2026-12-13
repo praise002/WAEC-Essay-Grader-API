@@ -1,0 +1,23 @@
+"""Data access for the __domain__ domain. No business logic here — see
+references/structure-and-layering.md.
+"""
+
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from src.__domain__.models import __Domain__
+
+
+class __Domain__Repository:
+    async def get_by_id(self, __domain___id: int, session: AsyncSession) -> __Domain__ | None:
+        return await session.get(__Domain__, __domain___id)
+
+    async def create(self, obj: __Domain__, session: AsyncSession) -> __Domain__:
+        session.add(obj)
+        await session.flush()  # not .commit() — caller owns the transaction
+        return obj
+
+    async def update(self, obj: __Domain__, data: dict, session: AsyncSession) -> __Domain__:
+        for key, value in data.items():
+            setattr(obj, key, value)
+        await session.flush()
+        return obj

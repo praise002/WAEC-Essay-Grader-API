@@ -34,6 +34,11 @@ pytest                        # offline, no API key needed
 python -m scripts.evaluate    # accuracy against hand-marked answers
 ```
 
+## Spec-driven workflow
+
+`task.md` (contract) -> `docs/scope.md` -> `docs/prd.md` -> `docs/spec.md` -> `tasks.md`.
+Agent rules are in `CLAUDE.md`, skills in `.claude/skills/`.
+
 ## How it works
 
 ```
@@ -104,22 +109,22 @@ wiring and tests only.
 5. **Monitoring:** have examiners re-mark a random sample and every flagged answer.
 
 `scripts/evaluate.py` is a 7-case smoke version of this (paraphrase, contradiction,
-keyword stuffing, off-topic, injection). It is too small to claim an accuracy figure.
+keyword stuffing, off-topic, injection). With `gpt-4.1-mini` it matched all 7 expected marks; that is too small a
+set to claim an accuracy figure.
 
 ## Cost per 1,000 gradings
 
-Estimate with `openai/gpt-4.1-mini` on OpenRouter ($0.40 input, $1.60 output per
-million tokens), assuming about 700 input and 350 output tokens per grading:
+Model `openai/gpt-4.1-mini` on OpenRouter: $0.40 per million input tokens, $1.60 per
+million output tokens (context window 1,047,576 tokens; output capped here at 1,500).
 
-| Item | Per 1,000 gradings |
-|---|---|
-| Grading input (0.7M tokens) | $0.28 |
-| Grading output (0.35M tokens) | $0.56 |
-| Embeddings (about $0.02 per million tokens) | under $0.01 |
-| **Total** | **about $0.85** |
+| Case | Input / output tokens | Per 1,000 gradings |
+|---|---|---|
+| Short answer, 2 points (measured) | 359 / 131 | about $0.35 |
+| Long essay, about 10 points (estimate) | 1,500 / 500 | about $1.40 |
 
-Long essays and large schemes cost more. Off-topic and injection-only answers skip the
-grading call. The client logs real token usage (`llm_usage`) for each request.
+Embeddings (`text-embedding-3-small`) add less than $0.01. Off-topic and
+injection-only answers skip the grading call. The client logs token usage
+(`llm_usage`) for each request.
 
 ## With more time
 

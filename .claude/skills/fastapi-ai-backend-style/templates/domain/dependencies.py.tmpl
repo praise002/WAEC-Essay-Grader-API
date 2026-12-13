@@ -1,0 +1,10 @@
+"""FastAPI Depends providers for the __domain__ domain. One get_<thing>() per
+service/repo. See references/structure-and-layering.md.
+"""
+
+from src.__domain__.repository import __Domain__Repository
+from src.__domain__.service import __Domain__Service
+
+
+def get___domain___service() -> __Domain__Service:
+    return __Domain__Service(repo=__Domain__Repository())

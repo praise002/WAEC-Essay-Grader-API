@@ -1,0 +1,54 @@
+"""HTTP routes for the __domain__ domain. Zero business logic — see
+references/structure-and-layering.md.
+"""
+
+from fastapi import APIRouter, Depends
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from src.__domain__.dependencies import get___domain___service
+from src.__domain__.schemas import __Domain__CreateRequest, __Domain__Response, __Domain__Update
+from src.__domain__.service import __Domain__Service
+from src.db.database import get_session
+
+router = APIRouter()
+
+
+@router.get(
+    "/{__domain___id}",
+    response_model=__Domain__Response,
+    summary="Get __domain__",
+)
+async def get___domain__(
+    __domain___id: int,
+    session: AsyncSession = Depends(get_session),
+    service: __Domain__Service = Depends(get___domain___service),
+) -> __Domain__Response:
+    return await service.get(__domain___id, session)
+
+
+@router.post(
+    "",
+    response_model=__Domain__Response,
+    status_code=201,
+    summary="Create __domain__",
+)
+async def create___domain__(
+    data: __Domain__CreateRequest,
+    session: AsyncSession = Depends(get_session),
+    service: __Domain__Service = Depends(get___domain___service),
+) -> __Domain__Response:
+    return await service.create(data, session)
+
+
+@router.patch(
+    "/{__domain___id}",
+    response_model=__Domain__Response,
+    summary="Update __domain__",
+)
+async def update___domain__(
+    __domain___id: int,
+    data: __Domain__Update,
+    session: AsyncSession = Depends(get_session),
+    service: __Domain__Service = Depends(get___domain___service),
+) -> __Domain__Response:
+    return await service.update(__domain___id, data, session)

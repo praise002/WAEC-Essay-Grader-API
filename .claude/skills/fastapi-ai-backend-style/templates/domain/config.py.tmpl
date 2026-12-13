@@ -1,0 +1,14 @@
+"""Domain-scoped settings for __domain__. Only present when scaffolded with
+--with-config; delete this file if the domain has no env vars of its own.
+"""
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class __Domain__Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", env_prefix="__DOMAIN___", extra="ignore")
+
+    # TODO: add this domain's real env-backed settings.
+
+
+__domain___settings = __Domain__Settings()

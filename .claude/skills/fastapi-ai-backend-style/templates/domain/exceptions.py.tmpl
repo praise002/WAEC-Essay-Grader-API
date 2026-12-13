@@ -1,0 +1,16 @@
+"""Exception class hierarchy for the __domain__ domain.
+
+Keep this separate from errors.py (handler registration). See
+references/structure-and-layering.md.
+"""
+
+from src.core.exceptions import AppError
+
+
+class __Domain__Error(AppError):
+    """Base for this domain's exceptions."""
+
+
+class __Domain__NotFound(__Domain__Error):
+    message = "__Domain__ not found"
+    error_code = "__domain___not_found"

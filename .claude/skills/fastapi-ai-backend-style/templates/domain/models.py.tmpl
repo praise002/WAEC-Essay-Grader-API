@@ -1,0 +1,17 @@
+"""ORM model(s) for the __domain__ domain. Only present when scaffolded with
+--with-orm; delete this file if the domain doesn't own any tables.
+"""
+
+from sqlalchemy import BigInteger
+from sqlalchemy.orm import Mapped, mapped_column
+
+from src.db.database import Base
+
+
+class __Domain__(Base):
+    __tablename__ = "__domain__"
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    # TODO: add this domain's real columns.
+    # If this project is multi-tenant, inherit TenantMixin instead of adding
+    # tenant_id manually — see references/multi-tenancy.md.

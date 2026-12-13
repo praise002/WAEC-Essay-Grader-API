@@ -1,0 +1,35 @@
+"""Guardrails pipeline skeleton. Copy into ai/guardrails/service.py and adapt
+the checks to the real project. Order matters — see
+references/ai-engineering-patterns.md.
+"""
+
+from dataclasses import dataclass
+
+from src.ai.guardrails import pipes
+
+
+@dataclass(frozen=True)
+class GuardrailResult:
+    passed: bool
+    failed_check: str | None
+    redacted_text: str | None = None
+
+
+class GuardrailService:
+    async def run(self, text: str) -> GuardrailResult:
+        if pipes.is_empty_or_gibberish(text):
+            return GuardrailResult(passed=False, failed_check="empty_or_gibberish")
+
+        if pipes.detect_prompt_injection(text):
+            pipes.log_injection_attempt(text)
+            return GuardrailResult(passed=False, failed_check="prompt_injection")
+
+        # PII redaction always runs before any other content check.
+        text = pipes.redact_pii(text)
+
+        if pipes.detect_harmful_content(text):
+            return GuardrailResult(passed=False, failed_check="harmful_content")
+
+        # TODO: add domain-specific checks here (e.g. competitor mentions).
+
+        return GuardrailResult(passed=True, failed_check=None, redacted_text=text)

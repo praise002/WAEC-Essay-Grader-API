@@ -1,0 +1,10 @@
+"""ORM <-> schema conversion helpers for the __domain__ domain. Called in the
+router, just before return. Guard nullable relationships explicitly.
+"""
+
+from src.__domain__.models import __Domain__
+from src.__domain__.schemas import __Domain__Response
+
+
+def to___domain___response(obj: __Domain__) -> __Domain__Response:
+    return __Domain__Response.model_validate(obj)

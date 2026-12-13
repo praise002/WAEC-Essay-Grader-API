@@ -1,0 +1,14 @@
+"""Error-code mapping and handler registration for the __domain__ domain.
+
+Keep this separate from exceptions.py (the exception class hierarchy). See
+references/structure-and-layering.md.
+"""
+
+from fastapi import FastAPI
+
+from src.core.errors import create_exception_handler
+from src.__domain__.exceptions import __Domain__NotFound
+
+
+def register___domain___error_handlers(app: FastAPI) -> None:
+    app.add_exception_handler(__Domain__NotFound, create_exception_handler(status_code=404))

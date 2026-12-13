@@ -1,7 +1,8 @@
 from src.ai.guardrails import remove_injections
 from src.ai.llm import LLMError
+from src.ai.retrieval import Retriever
 from src.grading.graders import Award, ModelGrade
-from tests.conftest import PAYLOAD, FakeGrader
+from tests.conftest import OFFLINE, PAYLOAD, FakeGrader
 
 
 def payload(answer: str) -> dict:
@@ -91,3 +92,25 @@ def test_remove_injections_keeps_ordinary_sentences():
     answer = "Farmers who ignore crop rotation lose yield."
 
     assert remove_injections(answer) == (answer, False)
+
+
+async def test_grade_partial_marks_round_down_to_half(client, use_grader):
+    quote = PAYLOAD["student_answer"]
+    use_grader(FakeGrader(ModelGrade(awards=[Award(id="P1", marks=2.8, evidence=quote)])))
+
+    body = (await client.post("/grade", json=PAYLOAD)).json()
+
+    assert body["score"] == 2.5
+
+
+class FakeEmbedder:
+    async def embed(self, texts):
+        return [[1.0, 0.0] if "soil" in text else [0.0, 1.0] for text in texts]
+
+
+async def test_find_relevant_keeps_only_similar_points():
+    retriever = Retriever(OFFLINE, FakeEmbedder())
+
+    found = await retriever.find_relevant(["soil fertility", "civil war"], "Rich soil.")
+
+    assert found == [0]

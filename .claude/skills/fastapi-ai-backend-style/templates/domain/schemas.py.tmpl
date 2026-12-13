@@ -1,0 +1,26 @@
+"""Pydantic request/response/update models for the __domain__ domain.
+
+Naming: <Entity><Verb>Request, <Entity>Response, <Entity>Update. See
+references/naming-conventions.md.
+"""
+
+from pydantic import BaseModel, ConfigDict
+
+
+class __Domain__Response(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    # TODO: add this domain's real response fields.
+
+
+class __Domain__CreateRequest(BaseModel):
+    # TODO: add this domain's real create fields.
+    pass
+
+
+class __Domain__Update(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    # TODO: every field here should be optional so PATCH semantics
+    # (data.model_dump(exclude_unset=True)) work correctly.

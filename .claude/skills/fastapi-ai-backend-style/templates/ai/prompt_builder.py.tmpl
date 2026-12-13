@@ -1,0 +1,18 @@
+"""Prompt builder skeleton. Copy into ai/prompts/<consumer>.py and adapt:
+rename build_example_prompt, its kwargs, and the output contract to match
+the real use case. See references/ai-engineering-patterns.md.
+"""
+
+
+def build_example_prompt(*, input_text: str, context: str) -> str:
+    """Return exactly one JSON object, no explanation:
+    {"verdict": "...", "confidence": 0.0}
+
+    TODO: state the EXACT output contract the model must follow — this is
+    what makes the prompt testable via substring assertions without an LLM.
+    """
+    return (
+        f"Input: {input_text}\n"
+        f"Context: {context}\n\n"
+        "TODO: write the real instruction."
+    )
