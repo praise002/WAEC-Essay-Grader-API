@@ -37,6 +37,7 @@ python -m scripts.evaluate    # accuracy against hand-marked answers
 ## Spec-driven workflow
 
 `task.md` (contract) -> `docs/scope.md` -> `docs/prd.md` -> `docs/spec.md` -> `tasks.md`.
+Feature notes are in `docs/features/`, the plan in `docs/plans/`.
 Agent rules are in `CLAUDE.md`, skills in `.claude/skills/`.
 
 ## How it works

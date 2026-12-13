@@ -8,5 +8,5 @@ description: Check that the WAEC grader meets task.md and docs/spec.md. Use when
 1. For each requirement in `docs/spec.md`, confirm its named test exists and passes (`pytest -v`).
 2. For each item in `task.md`, point to the code, test or README section that meets it.
 3. Run `python -m scripts.evaluate` if `.env` has a key, and report every mismatch.
-4. Security pass: see `references/owasp-top-10.md`. Confirm no secret is tracked by git.
+4. Security pass: check the Safety table in the README, and confirm no secret is tracked by git.
 5. Report findings by severity. Do not fix code unless asked.
